@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الإدارة المتكامل Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div class="main-container">
+        <nav class="glass-sidebar">
+            <div class="logo-area">
+                <i class="fas fa-cube fa-2x"></i>
+                <h2>إدارة برو</h2>
+            </div>
+            <button class="nav-btn active" onclick="openTab('dashboard')"><i class="fas fa-home"></i> الرئيسية</button>
+            <button class="nav-btn" onclick="openTab('inventory')"><i class="fas fa-boxes"></i> المخازن</button>
+            <button class="nav-btn" onclick="openTab('sales')"><i class="fas fa-shopping-cart"></i> المبيعات</button>
+            <button class="nav-btn" onclick="openTab('reports')"><i class="fas fa-chart-pie"></i> التقارير</button>
+        </nav>
+
+        <main class="content-area">
+            
+            <div id="dashboard" class="tab-content active">
+                <div class="glass-panel header-panel">
+                    <h1>مرحباً بك في النظام</h1>
+                    <p>نظرة عامة على سير العمل اليوم</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>المبيعات اليوم</h3>
+                        <p id="totalSalesToday">0 د.ع</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-box-open"></i>
+                        <h3>أصناف في المخزن</h3>
+                        <p>145 صنف</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>عملاء نشطين</h3>
+                        <p>24 عميل</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="inventory" class="tab-content">
+                <div class="glass-panel header-panel">
+                    <h1><i class="fas fa-warehouse"></i> إدارة المخازن</h1>
+                </div>
+                <div class="flow-chart-grid">
+                    <div class="group-box input-flow">
+                        <h3><i class="fas fa-arrow-down"></i> الوارد</h3>
+                        <button class="action-btn">فاتورة مشتريات</button>
+                        <button class="action-btn">إذن إضافة</button>
+                    </div>
+                    <div class="group-box center-flow">
+                        <i class="fas fa-dolly-flatbed fa-3x"></i>
+                        <h3>الرصيد المخزني</h3>
+                        <div class="badge-status">متصل بالقاعدة</div>
+                    </div>
+                    <div class="group-box output-flow">
+                        <h3><i class="fas fa-arrow-up"></i> الصادر</h3>
+                        <button class="action-btn">إذن صرف</button>
+                        <button class="action-btn">تحويلات</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sales" class="tab-content">
+                <div class="glass-panel header-panel">
+                    <div style="display:flex; justify-content:space-between;">
+                        <h1><i class="fas fa-cash-register"></i> نقطة بيع</h1>
+                        <span class="invoice-number">فاتورة رقم: <b id="invNum">INV-001</b></span>
+                    </div>
+                </div>
+
+                <div class="sales-layout">
+                    <div class="glass-panel input-section">
+                        <h3>بيانات العميل والمنتج</h3>
+                        <div class="form-grid">
+                            <input type="text" id="clientName" placeholder="اسم العميل">
+                            <input type="text" id="clientPhone" placeholder="رقم الهاتف (964..)">
+                            
+                            <select id="itemSelect">
+                                <option value="" disabled selected>-- اختر الصنف --</option>
+                                <option value="hp" data-price="1200000">لابتوب HP ZBook</option>
+                                <option value="canon" data-price="350000">طابعة Canon</option>
+                                <option value="mouse" data-price="25000">ماوس لاسلكي</option>
+                                <option value="keyboard" data-price="45000">كيبورد ميكانيكي</option>
+                            </select>
+                            
+                            <input type="number" id="qty" value="1" min="1" placeholder="الكمية">
+                            <input type="text" id="priceDisplay" readonly placeholder="السعر" style="background:#f0f0f0;">
+                        </div>
+                        <button class="add-btn" onclick="addToCart()"><i class="fas fa-plus"></i> إضافة للفاتورة</button>
+                    </div>
+
+                    <div class="glass-panel table-section">
+                        <h3>تفاصيل الفاتورة</h3>
+                        <table class="glass-table">
+                            <thead>
+                                <tr>
+                                    <th>الصنف</th>
+                                    <th>الكمية</th>
+                                    <th>السعر</th>
+                                    <th>المجموع</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartTableBody">
+                                </tbody>
+                        </table>
+                        
+                        <div class="invoice-footer">
+                            <div class="total-box">الإجمالي النهائي: <span id="grandTotal">0</span> د.ع</div>
+                            <div class="action-buttons">
+                                <button class="btn-print" onclick="printInvoice()"><i class="fas fa-print"></i> طباعة</button>
+                                <button class="btn-whatsapp" onclick="sendInvoiceWhatsApp()"><i class="fab fa-whatsapp"></i> إرسال واتساب</button>
+                                <button class="btn-new" onclick="resetInvoice()"><i class="fas fa-redo"></i> جديد</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reports" class="tab-content">
+                <div class="reports-grid">
+                    <div class="report-card"><i class="fas fa-chart-bar"></i><br>حركة الأصناف</div>
+                    <div class="report-card"><i class="fas fa-file-invoice-dollar"></i><br>كشف حساب عميل</div>
+                    <div class="report-card"><i class="fas fa-warehouse"></i><br>الجرد المخزني</div>
+                    <div class="report-card"><i class="fas fa-exclamation-triangle"></i><br>النواقص</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="printArea" style="display:none;">
+        <div class="print-header">
+            <h1>شركة التكنولوجيا الحديثة</h1>
+            <p>فاتورة مبيعات</p>
+            <p id="printDate"></p>
+        </div>
+        <div id="printContent"></div>
+        <div class="print-footer">
+            <p>شكراً لتعاملكم معنا</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
